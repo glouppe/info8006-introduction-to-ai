@@ -20,27 +20,27 @@
 
 \begin{recap}
     \topic{Making decisions}
-    \emph{Markov decision processes.} A \term{Markov decision process} (MDP) is a tuple $(\mathcal{S}, \mathcal{A}, P, R)$ of \term{states} $s \in \mathcal{S}$, \term{actions} $a \in \mathcal{A}$, a \term{transition model} $P(s' \mid s, a)$ and a \term{reward function} $R(s)$, with a \term{discount factor} $0 < \gamma \leq 1$.
+    \emph{Markov decision processes.} A \term{Markov decision process} (MDP) is a tuple $(\mathcal{S}, \mathcal{A}, P, R, \gamma)$ of \term{states} $s \in \mathcal{S}$, \term{actions} $a \in \mathcal{A}$, a \term{transition model} $P(s' \mid s, a)$, a \term{reward function} $R(s)$, collected on arriving in $s$, and a \term{discount factor} $\gamma \in (0, 1]$, with $\gamma < 1$ unless every run reaches a terminal state.
 
-    \emph{Utilities and policies.} A \term{policy} $\pi : \mathcal{S} \to \mathcal{A}$ has the expected utility
+    \emph{Policies and values.} A \term{policy} $\pi : \mathcal{S} \to \mathcal{A}$ has the expected utility
     \[
         V^\pi(s) = \mathbb{E}\left[\sum_{t \geq 0} \gamma^t R(s_t) \mid s_0 = s, \pi \right].
     \]
-    The \term{optimal policy} $\pi^*$ maximizes it, the \term{value} of a state is $V(s) = V^{\pi^*}(s)$, and $\pi^*(s) = \arg \max_a \sum_{s'} P(s' \mid s, a) V(s')$.
+    The \term{optimal policy} $\pi^*$ maximizes $V^\pi(s)$ in every state, and the \term{value} of a state is $V(s) = V^{\pi^*}(s)$.
 
-    \emph{Bellman equation.}
+    \emph{Bellman equation.} The values satisfy
     \[
         V(s) = R(s) + \gamma \max_a \sum_{s'} P(s' \mid s, a) V(s'),
     \]
-    or, with rewards on transitions, $V(s) = \max_a \sum_{s'} P(s' \mid s, a) [R(s, a, s') + \gamma V(s')]$.
+    and $\pi^*(s) = \arg \max_a \sum_{s'} P(s' \mid s, a) V(s')$. With rewards on transitions, $V(s) = \max_a \sum_{s'} P(s' \mid s, a) [R(s, a, s') + \gamma V(s')]$.
 
-    \emph{Value iteration.} From $V_0$, repeat the \term{Bellman update}
+    \emph{Value iteration.} From any $V_0$, repeat the \term{Bellman update}
     \[
-        V_{i+1}(s) = R(s) + \gamma \max_a \sum_{s'} P(s' \mid s, a) V_i(s')
+        V_{i+1}(s) = R(s) + \gamma \max_a \sum_{s'} P(s' \mid s, a) V_i(s').
     \]
-    until convergence, guaranteed for $\gamma < 1$, and for $\gamma = 1$ when every policy reaches a terminal state.
+    The update is a \term{contraction}, $\norm{V_{i+1} - V'_{i+1}}_\infty \leq \gamma \norm{V_i - V'_i}_\infty$, so value iteration converges for $\gamma < 1$, and for $\gamma = 1$ when every policy reaches a terminal state.
 
-    \emph{Policy iteration.} Alternate \term{policy evaluation}, solving $V_i(s) = R(s) + \gamma \sum_{s'} P(s' \mid s, \pi_i(s)) V_i(s')$, and \term{policy improvement}, $\pi_{i+1}(s) = \arg \max_a \sum_{s'} P(s' \mid s, a) V_i(s')$. \term{Modified policy iteration} replaces the evaluation by a few updates $V_{i+1}(s) = R(s) + \gamma \sum_{s'} P(s' \mid s, \pi_i(s)) V_i(s')$.
+    \emph{Policy iteration.} From any $\pi_0$, alternate \term{policy evaluation}, solving the linear equations $V_i(s) = R(s) + \gamma \sum_{s'} P(s' \mid s, \pi_i(s)) V_i(s')$, and \term{policy improvement}, $\pi_{i+1}(s) = \arg \max_a \sum_{s'} P(s' \mid s, a) V_i(s')$, until the policy no longer changes. \term{Modified policy iteration} replaces the exact evaluation by a few of these equations used as updates.
 
     \emph{Partially observable MDPs.} The agent perceives $e$ through a sensor model $P(e \mid s)$ and maintains a \term{belief state} $b$ over the states. After doing $a$ and perceiving $e$,
     \[
@@ -49,20 +49,35 @@
     A POMDP is an MDP over belief states, with the reward $\rho(b) = \sum_s b(s) R(s)$.
 
     \topic{Reinforcement learning}
-    \emph{Reinforcement learning.} $P$ and $R$ are unknown; the agent observes transitions $(s, r, a, s')$, with $r = R(s)$. In \term{passive RL}, the policy $\pi$ is fixed and the agent learns $V^\pi$; in \term{active RL}, it learns $\pi^*$. A \term{model-based} agent estimates $\hat{P}(s' \mid s, a)$ and $\hat{R}(s)$ and solves the resulting MDP. \term{Direct utility estimation} approximates $V^\pi(s)$ by the average of the observed rewards-to-go from $s$.
+    \emph{Setting.} $P$ and $R$ are unknown. The agent learns from the transitions $(s, r, a, s')$ it experiences, with $r = R(s)$.
+    \begin{center}
+        \begin{tabular}{lll}
+            \toprule
+            & Model-based: $\hat{P}$ and $\hat{R}$ & Model-free \\
+            \midrule
+            \term{Passive}, $\pi$ fixed & solve for $V^\pi$ & direct utility estimation, TD learning \\
+            \term{Active}, exploring & solve for $\pi^*$ & Q-Learning \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+    A \term{model-based} agent estimates $\hat{P}(s' \mid s, a)$ by counting transitions and solves the empirical MDP. \term{Direct utility estimation} averages the observed rewards-to-go from each state.
 
     \emph{Temporal-difference learning.} For each transition $(s, r, a = \pi(s), s')$, with the \term{learning rate} $\alpha$,
     \[
         V^\pi(s) \leftarrow V^\pi(s) + \alpha (r + \gamma V^\pi(s') - V^\pi(s)).
     \]
 
-    \emph{Exploration.} An \term{$\epsilon$-greedy} agent acts randomly with probability $\epsilon$. An \term{exploration function}, such as $f(v, n) = v + K/n$, is optimistic about actions tried $n$ times only: $V^+_{i+1}(s) = R(s) + \gamma \max_a f\left(\sum_{s'} P(s' \mid s, a) V^+_i(s'), N(s, a)\right)$.
+    \emph{Exploration.} An \term{$\epsilon$-greedy} agent acts randomly with probability $\epsilon$. An \term{exploration function}, such as $f(v, n) = v + K/n$, is optimistic about the actions tried $n = N(s, a)$ times only: $V^+_{i+1}(s) = R(s) + \gamma \max_a f\left(\sum_{s'} P(s' \mid s, a) V^+_i(s'), N(s, a)\right)$.
 
-    \emph{Q-Learning.} The \term{state-action-value} $Q(s, a)$ is the expected utility of doing $a$ in $s$ and acting optimally thereafter, so that $V(s) = \max_a Q(s, a)$ and $\pi^*(s) = \arg \max_a Q(s, a)$. For each transition $(s, r, a, s')$,
+    \emph{Q-Learning.} The \term{Q-value} $Q(s, a)$ is the expected utility of doing $a$ in $s$ and acting optimally thereafter: $V(s) = \max_a Q(s, a)$, $\pi^*(s) = \arg \max_a Q(s, a)$, and
+    \[
+        Q(s, a) = R(s) + \gamma \sum_{s'} P(s' \mid s, a) \max_{a'} Q(s', a').
+    \]
+    Q-Learning replaces the sum by the observed successor: for each transition $(s, r, a, s')$,
     \[
         Q(s, a) \leftarrow Q(s, a) + \alpha (r + \gamma \max_{a'} Q(s', a') - Q(s, a)),
     \]
-    which converges to the optimal Q-values provided the agent explores enough. In \term{approximate Q-Learning}, $Q(s, a) = \sum_k w_k f_k(s, a)$ and $w_k \leftarrow w_k + \alpha (r + \gamma \max_{a'} Q(s', a') - Q(s, a)) f_k(s, a)$.
+    which converges to the optimal Q-values whatever the actions taken, provided every pair $(s, a)$ is tried often enough. \term{Approximate Q-Learning} learns $Q(s, a) = \sum_k w_k f_k(s, a)$ from features $f_k$, with $w_k \leftarrow w_k + \alpha (r + \gamma \max_{a'} Q(s', a') - Q(s, a)) f_k(s, a)$.
 \end{recap}
 
 \begin{exercises}[1, 2 (a)--(b) and 4 (December 3), 5 (a) and 6 (December 10)]
