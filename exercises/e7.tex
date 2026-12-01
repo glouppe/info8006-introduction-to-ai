@@ -32,7 +32,14 @@
     \[
         V(s) = R(s) + \gamma \max_a \sum_{s'} P(s' \mid s, a) V(s'),
     \]
-    and $\pi^*(s) = \arg \max_a \sum_{s'} P(s' \mid s, a) V(s')$. With rewards on transitions, $V(s) = \max_a \sum_{s'} P(s' \mid s, a) [R(s, a, s') + \gamma V(s')]$.
+    and the optimal policy follows by one-step look-ahead,
+    \[
+        \pi^*(s) = \arg \max_a \sum_{s'} P(s' \mid s, a) V(s').
+    \]
+    With rewards on transitions, the equation becomes
+    \[
+        V(s) = \max_a \sum_{s'} P(s' \mid s, a) [R(s, a, s') + \gamma V(s')].
+    \]
 
     \emph{Value iteration.} From any $V_0$, repeat the \term{Bellman update}
     \[
@@ -40,7 +47,15 @@
     \]
     The update is a \term{contraction}, $\norm{V_{i+1} - V'_{i+1}}_\infty \leq \gamma \norm{V_i - V'_i}_\infty$, so value iteration converges for $\gamma < 1$, and for $\gamma = 1$ when every policy reaches a terminal state.
 
-    \emph{Policy iteration.} From any $\pi_0$, alternate \term{policy evaluation}, solving the linear equations $V_i(s) = R(s) + \gamma \sum_{s'} P(s' \mid s, \pi_i(s)) V_i(s')$, and \term{policy improvement}, $\pi_{i+1}(s) = \arg \max_a \sum_{s'} P(s' \mid s, a) V_i(s')$, until the policy no longer changes. \term{Modified policy iteration} replaces the exact evaluation by a few of these equations used as updates.
+    \emph{Policy iteration.} From any $\pi_0$, alternate \term{policy evaluation}, which solves the linear equations
+    \[
+        V_i(s) = R(s) + \gamma \sum_{s'} P(s' \mid s, \pi_i(s)) V_i(s'),
+    \]
+    and \term{policy improvement},
+    \[
+        \pi_{i+1}(s) = \arg \max_a \sum_{s'} P(s' \mid s, a) V_i(s'),
+    \]
+    until the policy no longer changes. \term{Modified policy iteration} replaces the exact evaluation by a few of these equations used as updates.
 
     \emph{Partially observable MDPs.} The agent perceives $e$ through a sensor model $P(e \mid s)$ and maintains a \term{belief state} $b$ over the states. After doing $a$ and perceiving $e$,
     \[
@@ -67,7 +82,10 @@
         V^\pi(s) \leftarrow V^\pi(s) + \alpha (r + \gamma V^\pi(s') - V^\pi(s)).
     \]
 
-    \emph{Exploration.} An \term{$\epsilon$-greedy} agent acts randomly with probability $\epsilon$. An \term{exploration function}, such as $f(v, n) = v + K/n$, is optimistic about the actions tried $n = N(s, a)$ times only: $V^+_{i+1}(s) = R(s) + \gamma \max_a f\left(\sum_{s'} P(s' \mid s, a) V^+_i(s'), N(s, a)\right)$.
+    \emph{Exploration.} An \term{$\epsilon$-greedy} agent acts randomly with probability $\epsilon$. An \term{exploration function}, such as $f(v, n) = v + K/n$, is optimistic about the actions tried $n = N(s, a)$ times only:
+    \[
+        V^+_{i+1}(s) = R(s) + \gamma \max_a f\left(\sum_{s'} P(s' \mid s, a) V^+_i(s'), N(s, a)\right).
+    \]
 
     \emph{Q-Learning.} The \term{Q-value} $Q(s, a)$ is the expected utility of doing $a$ in $s$ and acting optimally thereafter: $V(s) = \max_a Q(s, a)$, $\pi^*(s) = \arg \max_a Q(s, a)$, and
     \[
@@ -77,7 +95,10 @@
     \[
         Q(s, a) \leftarrow Q(s, a) + \alpha (r + \gamma \max_{a'} Q(s', a') - Q(s, a)),
     \]
-    which converges to the optimal Q-values whatever the actions taken, provided every pair $(s, a)$ is tried often enough. \term{Approximate Q-Learning} learns $Q(s, a) = \sum_k w_k f_k(s, a)$ from features $f_k$, with $w_k \leftarrow w_k + \alpha (r + \gamma \max_{a'} Q(s', a') - Q(s, a)) f_k(s, a)$.
+    which converges to the optimal Q-values whatever the actions taken, provided every pair $(s, a)$ is tried often enough. \term{Approximate Q-Learning} learns $Q(s, a) = \sum_k w_k f_k(s, a)$ from features $f_k$, with
+    \[
+        w_k \leftarrow w_k + \alpha (r + \gamma \max_{a'} Q(s', a') - Q(s, a)) f_k(s, a).
+    \]
 \end{recap}
 
 \begin{exercises}[1 (December 3), 4 and 5 (December 10)]
