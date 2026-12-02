@@ -802,7 +802,7 @@ class: middle
 
 .center.width-100[![](figures/lec7/nn-next-token.svg)]
 
-A transformer maps $w\_{1:t}$ to a softmax over the vocabulary $\mathcal{V}$: each step is a .bold[classification], trained on text by minimizing $-\log P\_\theta(w\_{t+1} \mid w\_{1:t})$.
+A transformer outputs $P\_\theta(w\_{t+1} \mid w\_{1:t})$, a softmax over the vocabulary $\mathcal{V}$. Each step is a .bold[classification], trained on text by minimizing the cross-entropy.
 
 ---
 
@@ -815,7 +815,7 @@ Generating text is an MDP:
 - Policy $\pi\_\theta(a\_t \mid s\_t) = P\_\theta(w\_{t+1} \mid w\_{1:t})$: the model itself, a .bold[stochastic policy].
 - Reward $R = 1$ at the end if a program finds the answer correct, $0$ otherwise.
 
-No table of $V$ or $Q$ is possible, and Q-learning would start from scratch, while pretraining already gives a good policy. RL refines it directly.
+The states are too many for a table of $V$ or $Q$. Since pretraining already gives a good policy, RL improves it directly instead of learning values.
 
 ???
 
@@ -825,18 +825,16 @@ For tasks without a checker, the reward is the score of a reward model, a networ
 
 class: middle
 
-The policy is trained directly, by gradient ascent on the expected reward. For a sampled answer $a\_{0:T}$ with reward $R$,
+The policy is trained by gradient ascent on the expected reward. For an answer $a\_{0:T}$ sampled from $\pi\_\theta$, with reward $R$,
 $$\theta \leftarrow \theta + \alpha (R - b) \sum\_{t=0}^{T} \nabla\_\theta \log \pi\_\theta(a\_t \mid s\_t),$$
 where the baseline $b$ estimates $V^{\pi\_\theta}(s\_0)$, the expected reward for the prompt.
 
-- With $R - b = 1$, this is a pretraining step on the model's own answer.
-- $R - b$ measures how much better than expected the answer was, as the temporal-difference error does.
+- With $R - b = 1$, the update is a pretraining step on the model's own answer.
+- $R - b$ plays the role of the temporal-difference error: answers better than expected become more likely, worse ones less likely.
 
 ???
 
-This is the REINFORCE update with a baseline. PPO (RLHF for ChatGPT) learns $b$ with a value network trained by temporal-difference learning; GRPO (DeepSeek) averages instead the rewards of a group of answers sampled for the same prompt. Both add a clipping of the update and a penalty that keeps the policy close to the pretrained model.
-
-Answers better than expected become more likely, worse ones less likely.
+This is the REINFORCE update with a baseline. PPO (RLHF for ChatGPT) learns $b$ with a value network trained by temporal-difference learning; GRPO (DeepSeek) averages the rewards of several answers to the same prompt instead. Both add a clipping of the update and a penalty that keeps the policy close to the pretrained model.
 
 ---
 
@@ -844,7 +842,7 @@ class: middle
 
 .center.width-70[![](figures/lec0/deepseek-r1-length.png)]
 
-Trained this way, with a program that checks the final answers, the model learns by itself to think longer: the length of its answers grows during training.
+Rewarded by a program that checks its final answers, DeepSeek-R1-Zero learns by itself to think longer: its answers grow longer during training.
 
 .footnote[Credits: [Guo et al.](https://doi.org/10.1038/s41586-025-09422-z), Nature, 2025 (DeepSeek-R1).]
 
