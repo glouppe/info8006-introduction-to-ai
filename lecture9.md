@@ -376,7 +376,7 @@ Therefore, direct utility estimation misses opportunities for learning and takes
 
 Temporal-difference (TD) learning consists in updating $V^\pi(s)$ each time the agent experiences a transition $(s, r=R(s), a=\pi(s), s')$.
 
-.width-20.center[![](figures/lec9/td-triple.png)]
+.center.width-35[![](figures/lec9/td-transition.svg)]
 
 When a transition from $s$ to $s'$ occurs, the temporal-difference update steers $V^\pi(s)$ to better agree with the Bellman equations for a fixed policy, i.e.
 $$V^\pi(s) \leftarrow V^\pi(s) + \alpha \underbrace{(r + \gamma V^\pi(s') - V^\pi(s))}\_{\text{temporal difference error}}$$
@@ -569,7 +569,7 @@ Although temporal difference learning provides a way to estimate $V^\pi$ in a mo
 - The state-value $V(s)$ of the state $s$ is the expected utility starting in $s$ and acting optimally.
 - The state-action-value $Q(s,a)$ of the q-state $(s,a)$ is the expected utility starting out having taken action $a$ from $s$ and thereafter acting optimally. Therefore $V(s) = \max\_a Q(s,a)$.
 ]
-.kol-1-2.width-100[![](figures/lec9/optimal-quantities.png)]
+.kol-1-2.width-100[![](figures/lec9/q-values.svg)]
 ]
 
 ---
@@ -583,8 +583,6 @@ $$\begin{aligned}
 \pi^\*(s) &= \arg \max\_a \sum\_{s'} P(s' \mid s,a) V(s') \\\\
 &= \arg \max\_a Q(s,a)
 \end{aligned}$$
-
-.footnote[Image credits: [CS188](https://inst.eecs.berkeley.edu/~cs188/), UC Berkeley.]
 
 ---
 

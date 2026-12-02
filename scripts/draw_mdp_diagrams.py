@@ -18,6 +18,12 @@ Writes to `figures/lec8/`:
 - `pomdp-tree.svg`, part of the look-ahead search of that network (Figure 17.11), its rows labelled by
   the beliefs b_t of lecture 1 and the percepts.
 
+and to `figures/lec9/`:
+
+- `td-transition.svg`, the one step of `fixed-policy.svg` that a temporal-difference update observes:
+  a single successor s', the others faded;
+- `q-values.svg`, the tree of `policy-evaluation-tree.svg` with V(s), Q(s, a) and V(s') beside its levels.
+
 Edges are arrows, their tips on the outline of the node they reach. States are triangles, q-states and chance nodes circles, as the MAX and chance nodes of lecture 3:
 the trees of an MDP are those of expectimax. Nodes, strokes and fonts are those of
 `draw_game_trees.py`; the network uses the circles of `draw_bn_diagrams.py`. The deck shows every
@@ -97,12 +103,12 @@ def formula(x, y, pieces, size=24, fill=INK, anchor="middle"):
             f'text-anchor="{anchor}" xml:space="preserve">{spans}</text>')
 
 
-def svg(name, width, height, parts, x0=0):
+def svg(name, width, height, parts, x0=0, out=OUT):
     heads = "".join(
         f'<marker id="head-{key}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" '
         f'orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="{colour}"/></marker>'
         for key, colour in COLOURS.items())
-    out = OUT / f"{name}.svg"
+    out = out / f"{name}.svg"
     out.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x0} 0 {width} {height}" width="{width}" '
                    f'height="{height}"><defs>{fonts()}{heads}</defs>{"".join(parts)}</svg>\n', encoding="utf-8")
     print(f"{out.relative_to(ROOT)}  {width}x{height}")
@@ -149,9 +155,10 @@ def faded_chance(x, y):
     return f'<circle cx="{x:g}" cy="{y:g}" r="{CHANCE_R}" fill="white" stroke="{FADED}" stroke-width="{STROKE}"/>'
 
 
-def one_step(action_label, chance_label, actions):
+def one_step(action_label, chance_label, actions, sample=False):
     """The state s at the top, the q-state of the chosen action, its three successors s'. With `actions`,
-    the other actions are faded, as alternatives the update compares."""
+    the other actions are faded, as alternatives the update compares; with `sample`, only the middle
+    successor is drawn in ink, the one transition observed, the others faded."""
     s, c = (300, 50), (300, 175)
     kids = [(140, 320), (300, 320), (460, 320)]
     parts = []
@@ -161,16 +168,17 @@ def one_step(action_label, chance_label, actions):
             parts.append(edge_to_chance(below(*s), o, FADED))
             parts.append(faded_chance(*o))
     parts.append(edge_to_chance(below(*s), c))
+    seen = [kids[1]] if sample else kids
     for k in kids:
-        parts.append(edge_to_state(c, k))
+        parts.append(edge_to_state(c, k, INK if k in seen else FADED))
     parts.append(triangle(*s, up=True))
     parts.append(chance(*c))
     for k in kids:
-        parts.append(triangle(*k, up=True))
+        parts.append(triangle(*k, up=True) if k in seen else faded_triangle(*k))
     parts.append(formula(s[0] + HALF + 10, s[1] + 4, [("s", "i")], size=28, anchor="start"))
     parts.append(formula(c[0] + 14, (s[1] + BOTTOM + c[1] - CHANCE_R) / 2, action_label, size=26, anchor="start"))
     parts.append(formula(c[0] + CHANCE_R + 12, c[1], chance_label, size=26, anchor="start"))
-    for k in kids:
+    for k in seen:
         parts.append(formula(k[0], k[1] + BOTTOM + 26, [("s", "i"), ("", "′")], size=28))
     return parts
 
@@ -182,6 +190,23 @@ def fixed_policy():
 
 def policy_evaluation_tree():
     return one_step([("a", "i")], [("s", "i"), (", ", "r"), ("a", "i")], actions=True)
+
+
+def td_transition():
+    """Lecture 9: the one transition (s, pi(s), s') a temporal-difference update learns from."""
+    pi_s = [("π(", "i"), ("s", "i"), (")", "r")]
+    return one_step(pi_s, [("s", "i"), (", ", "r")] + pi_s, actions=False, sample=True)
+
+
+def q_values():
+    """Lecture 9: the tree of policy-evaluation-tree.svg with the value of each level beside it, V(s) of
+    the state, Q(s, a) of the q-state, V(s') of the successors."""
+    parts = policy_evaluation_tree()
+    for y, lab in [(50, [("V", "i"), ("(", "r"), ("s", "i"), (")", "r")]),
+                   (175, [("Q", "i"), ("(", "r"), ("s", "i"), (", ", "r"), ("a", "i"), (")", "r")]),
+                   (320, [("V", "i"), ("(", "r"), ("s", "i"), ("", "′"), (")", "r")])]:
+        parts.append(formula(540, y, lab, size=28, fill=BLUE, anchor="start"))
+    return parts
 
 
 # ---- the optimal policy does not depend on the starting state
@@ -415,3 +440,6 @@ if __name__ == "__main__":
     for step in (1, 2, 3):
         svg(f"ddn-{step}", 1000, 380, generic_ddn(step))
     svg("pomdp-tree", 640, 838, pomdp_tree(), x0=270)
+    lec9 = ROOT / "figures" / "lec9"
+    svg("td-transition", 460, 385, td_transition(), x0=80, out=lec9)
+    svg("q-values", 580, 385, q_values(), x0=60, out=lec9)
