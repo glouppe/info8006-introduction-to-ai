@@ -808,8 +808,7 @@ A transformer maps $w\_{1:t}$ to a softmax over the vocabulary $\mathcal{V}$: ea
 
 class: middle
 
-## Generating text is an MDP
-
+Generating text is an MDP:
 - State $s\_t = w\_{1:t}$: the prompt and the tokens written so far.
 - Action $a\_t = w\_{t+1} \in \mathcal{V}$: the next token.
 - Transition $s\_{t+1} = w\_{1:t+1}$: the token is appended, deterministically.
@@ -825,8 +824,6 @@ For tasks without a checker, the reward is the score of a reward model, a networ
 ---
 
 class: middle
-
-## Learning from rewards
 
 The policy is trained directly, by gradient ascent on the expected reward. For a sampled answer $a\_{0:T}$ with reward $R$,
 $$\theta \leftarrow \theta + \alpha (R - b) \sum\_{t=0}^{T} \nabla\_\theta \log \pi\_\theta(a\_t \mid s\_t),$$
