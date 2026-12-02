@@ -619,12 +619,7 @@ class: middle
 
 ## Convergence
 
-Q-Learning .bold[converges to an optimal policy], even when acting suboptimally.
-- This is called off-policy learning.
-- Technical caveats:
-  - You have to explore enough.
-  - The learning rate must eventually become small enough.
-  - ... but it shouldn't decrease too quickly.
+Q-Learning .bold[converges to an optimal policy], even when the agent acts suboptimally (.italic[off-policy] learning), provided that every pair $(s,a)$ is tried often enough and that $\alpha$ decreases suitably.
 
 .footnote[Image credits: [CS188](https://inst.eecs.berkeley.edu/~cs188/), UC Berkeley.]
 
@@ -634,16 +629,11 @@ Q-Learning .bold[converges to an optimal policy], even when acting suboptimally.
 
 .grid[
 .kol-2-3[
-- Basic Q-Learning keeps a table for all Q-values $Q(s,a)$.
-- In realistic situations, we cannot possibly learn about every single state!
-  - Too many states to visit them all in training.
-  - Too many states to hold the Q-table in memory.
-- We want to generalize:
-  - Learn about some small number of training states from experience.
-  - Generalize that experience to new, similar situations.
-  - This is supervised .italic[machine learning] again!
+A table of $Q(s,a)$ does not scale: there are too many states to visit them all, or even to store them.
+
+Instead, we learn from a few states and .bold[generalize] to new, similar ones. This is supervised learning.
 ]
-.kol-1-3.width-100[<br><br>![](figures/lec9/cartoon-generalization.png)]
+.kol-1-3.width-100[![](figures/lec9/cartoon-generalization.png)]
 ]
 
 .footnote[Image credits: [CS188](https://inst.eecs.berkeley.edu/~cs188/), UC Berkeley.]
