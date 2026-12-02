@@ -600,14 +600,10 @@ As for value iteration, the last equation can be used as an update equation for 
 
 # Q-Learning
 
-The state-action-values $Q(s,a)$ can be learned in a model-free fashion using a temporal-difference method known as .bold[Q-Learning].
-
-Q-Learning consists in updating $Q(s,a)$ each time the agent experiences a transition $(s, r=R(s), a, s')$.
-
-The update equation for TD Q-Learning is
+.bold[Q-Learning] learns $Q(s,a)$ without a model. After each transition $(s, r, a, s')$, it applies the temporal-difference update to the Bellman equation for $Q$:
 $$Q(s,a) \leftarrow Q(s,a) + \alpha (r + \gamma \max\_{a'} Q(s',a') - Q(s,a)).$$
 
-.alert[Since $\pi^*(s) = \arg \max\_a Q(s,a)$, a TD agent that learns Q-values does not need a model of the form $P(s' \mid s,a)$, neither for learning nor for action selection!]
+.alert[Acting by $\pi^\ast(s) = \arg \max\_a Q(s,a)$, the agent needs no model $P(s' \mid s,a)$ to learn or to act.]
 
 ---
 
