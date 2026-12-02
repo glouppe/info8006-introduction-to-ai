@@ -569,14 +569,20 @@ $$\begin{aligned}
 V\_i(s) &= R(s) + \gamma \sum\_{s'} P(s' \mid s,\pi\_i(s)) V\_i(s') \\\\
 &\leq R(s) + \gamma \max\_a \sum\_{s'} P(s' \mid s,a) V\_i(s') \\\\
 &= R(s) + \gamma \sum\_{s'} P(s' \mid s,\pi\_{i+1}(s)) V\_i(s') \\\\
-&\leq R(s) + \gamma \sum\_{s'} P(s' \mid s,\pi\_{i+1}(s)) \left[ R(s') + \gamma \sum\_{s''} P(s'' \mid s',\pi\_{i+1}(s')) V\_i(s'') \right] \\\\
+&\leq R(s) + \gamma \sum\_{s'} P(s' \mid s,\pi\_{i+1}(s)) \Big[ R(s') + \gamma \max\_a \sum\_{s''} P(s'' \mid s',a) V\_i(s'') \Big] \\\\
+&= R(s) + \gamma \sum\_{s'} P(s' \mid s,\pi\_{i+1}(s)) \Big[ R(s') + \gamma \sum\_{s''} P(s'' \mid s',\pi\_{i+1}(s')) V\_i(s'') \Big] \\\\
 &\leq \cdots \leq \mathbb{E}\left[\sum\_{t \geq 0} \gamma^t R(s\_t) \mid s\_0 = s, \pi\_{i+1} \right] = V^{\pi\_{i+1}}(s).
 \end{aligned}$$
 ]
 
-Each further $\leq$ substitutes the bound for $V\_i$, whose weight $\gamma^k$ vanishes.
+Each $\leq$ applies the first two lines to the $V\_i$ inside, whose weight $\gamma^k$ vanishes.
 
-If $\pi\_{i+1} = \pi\_i$, then $\pi\_i(s)$ attains the $\max$ and the first two lines are equal:
+---
+
+class: middle
+count: false
+
+It remains to show that a stable policy is optimal. If $\pi\_{i+1} = \pi\_i$, then $\pi\_i(s)$ attains the $\max$ and the policy evaluation equation becomes
 
 .smaller[
 $$V\_i(s) = R(s) + \gamma \max\_a \sum\_{s'} P(s' \mid s,a) V\_i(s').$$
