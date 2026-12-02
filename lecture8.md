@@ -576,7 +576,13 @@ V\_i(s) &= R(s) + \gamma \sum\_{s'} P(s' \mid s,\pi\_i(s)) V\_i(s') \\\\
 
 Each further line bounds $V\_i(s')$ alike; the remainder vanishes as $\gamma^k$.
 
-If $\pi\_{i+1} = \pi\_i$, policy evaluation solves the Bellman equation: $V\_i = V$.
+If $\pi\_{i+1} = \pi\_i$, then $\pi\_i(s)$ attains the $\max$ and the first two lines are equal:
+
+.smaller[
+$$V\_i(s) = R(s) + \gamma \max\_a \sum\_{s'} P(s' \mid s,a) V\_i(s').$$
+]
+
+This is the Bellman equation, whose only solution is $V$. Hence $V\_i = V$.
 
 ---
 
