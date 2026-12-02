@@ -569,13 +569,14 @@ $$\begin{aligned}
 V\_i(s) &= R(s) + \gamma \sum\_{s'} P(s' \mid s,\pi\_i(s)) V\_i(s') \\\\
 &\leq R(s) + \gamma \max\_a \sum\_{s'} P(s' \mid s,a) V\_i(s') \\\\
 &= R(s) + \gamma \sum\_{s'} P(s' \mid s,\pi\_{i+1}(s)) V\_i(s') \\\\
+&= R(s) + \gamma \sum\_{s'} P(s' \mid s,\pi\_{i+1}(s)) \Big[ R(s') + \gamma \sum\_{s''} P(s'' \mid s',\pi\_i(s')) V\_i(s'') \Big] \\\\
 &\leq R(s) + \gamma \sum\_{s'} P(s' \mid s,\pi\_{i+1}(s)) \Big[ R(s') + \gamma \max\_a \sum\_{s''} P(s'' \mid s',a) V\_i(s'') \Big] \\\\
 &= R(s) + \gamma \sum\_{s'} P(s' \mid s,\pi\_{i+1}(s)) \Big[ R(s') + \gamma \sum\_{s''} P(s'' \mid s',\pi\_{i+1}(s')) V\_i(s'') \Big] \\\\
 &\leq \cdots \leq \mathbb{E}\left[\sum\_{t \geq 0} \gamma^t R(s\_t) \mid s\_0 = s, \pi\_{i+1} \right] = V^{\pi\_{i+1}}(s).
 \end{aligned}$$
 ]
 
-Each $\leq$ applies the first two lines to the $V\_i$ inside, whose weight $\gamma^k$ vanishes.
+The pattern repeats at every level; the $V\_i$ left after $k$ levels has weight $\gamma^k \to 0$.
 
 ---
 
