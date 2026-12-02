@@ -462,11 +462,11 @@ class: middle
 ## Convergence
 
 - Notice that the TD-update involves only the observed successor $s'$, whereas the actual Bellman equations for a fixed policy involves all possible next states. Nevertheless, the .italic[average] value of $V^\pi(s)$ will converge to the correct value.
-- Under regularity conditions on $\alpha$, $V^\pi(s)$ itself converges to the correct value.
+- If $\alpha$ decreases suitably as a state is visited more often, $V^\pi(s)$ itself converges to the correct value.
 
 ???
 
-The conditions: $\alpha$ decreases as a state is visited more often, with $\sum\_t \alpha\_t = \infty$ and $\sum\_t \alpha\_t^2 < \infty$.
+The conditions: $\sum\_t \alpha\_t = \infty$ and $\sum\_t \alpha\_t^2 < \infty$, e.g. $\alpha\_t = 1/t$ for the $t$-th visit.
 
 ---
 
