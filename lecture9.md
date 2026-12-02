@@ -509,12 +509,9 @@ class: middle
 
 # Exploration
 
-Actions do more than provide rewards according to the current learned model. 
-They also contribute to learning the true environment. 
-
-This is the .bold[exploration-exploitation] trade-off:
-- Exploitation: follow actions that maximize the rewards, under the current learned model;
-- Exploration: follow actions to explore and learn about the true environment.
+Actions do more than collect rewards: they also teach the agent about the environment. This is the .bold[exploration-exploitation] trade-off:
+- Exploitation: take the best action under the current model.
+- Exploration: take actions that improve the model.
 
 .center.width-60[![](figures/lec9/exploitation-exploration.png)]
 
