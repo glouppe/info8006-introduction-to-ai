@@ -519,6 +519,12 @@ This algorithm terminates with an optimal policy, and might converge (much) fast
 
 class: middle
 
+.center.width-100[![](figures/lec8/policy-iteration.svg)]
+
+---
+
+class: middle
+
 .center.width-35[![](figures/lec8/fixed-policy.svg)]
 
 ## Policy evaluation
@@ -590,12 +596,6 @@ $$V\_i(s) = R(s) + \gamma \max\_a \sum\_{s'} P(s' \mid s,a) V\_i(s').$$
 ]
 
 This is the Bellman equation, whose only solution is $V$. Hence $V\_i = V$.
-
----
-
-class: middle
-
-.center.width-100[![](figures/lec8/policy-iteration.svg)]
 
 ---
 
