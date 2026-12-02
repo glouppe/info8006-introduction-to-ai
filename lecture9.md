@@ -798,9 +798,54 @@ Champion-level drone racing (Kaufmann et al., 2023).
 
 class: middle
 
+## Language models, again
+
+.center.width-100[![](figures/lec7/nn-next-token.svg)]
+
+A transformer maps $w\_{1:t}$ to a softmax over the vocabulary $\mathcal{V}$: each step is a .bold[classification], trained on text by minimizing $-\log P\_\theta(w\_{t+1} \mid w\_{1:t})$.
+
+---
+
+class: middle
+
+## Generating text is an MDP
+
+- State $s\_t = w\_{1:t}$: the prompt and the tokens written so far.
+- Action $a\_t = w\_{t+1} \in \mathcal{V}$: the next token.
+- Transition $s\_{t+1} = w\_{1:t+1}$: the token is appended, deterministically.
+- Policy $\pi\_\theta(a\_t \mid s\_t) = P\_\theta(w\_{t+1} \mid w\_{1:t})$: the model itself, a .bold[stochastic policy].
+- Reward $R = 1$ at the end if a program finds the answer correct, $0$ otherwise.
+
+The states are all the texts there are: no table of $V$ or $Q$ is possible.
+
+???
+
+For tasks without a checker, the reward is the score of a reward model, a network trained on human comparisons of answers (RLHF, as for ChatGPT in 2022).
+
+---
+
+class: middle
+
+## Learning from rewards
+
+The policy is trained directly, by gradient ascent on the expected reward. For a sampled answer $a\_{0:T}$ with reward $R$,
+$$\theta \leftarrow \theta + \alpha (R - b) \sum\_{t=0}^{T} \nabla\_\theta \log \pi\_\theta(a\_t \mid s\_t),$$
+where the baseline $b$ averages the rewards of other answers to the same prompt.
+
+- With $R - b = 1$, this is a pretraining step on the model's own answer.
+- Answers better than average become more likely, worse ones less likely.
+
+???
+
+This is the REINFORCE update with a baseline. The methods used in practice, PPO and GRPO (DeepSeek), add a clipping of the update and a penalty that keeps the policy close to the pretrained model.
+
+---
+
+class: middle
+
 .center.width-70[![](figures/lec0/deepseek-r1-length.png)]
 
-Reasoning models are trained the same way: the model tries, a program checks the answer, successful attempts are reinforced, and the model learns by itself to think longer (Lecture 0).
+Trained this way, with a program that checks the final answers, the model learns by itself to think longer: the length of its answers grows during training.
 
 .footnote[Credits: [Guo et al.](https://doi.org/10.1038/s41586-025-09422-z), Nature, 2025 (DeepSeek-R1).]
 
