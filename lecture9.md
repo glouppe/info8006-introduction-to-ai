@@ -691,7 +691,7 @@ class: middle
 
 ## Approximate Q-Learning
 
-Using a feature-based representation, the Q-table can now be replaced with a function approximator, such as the linear model of Lecture 7, 
+Using a feature-based representation, the Q-table can now be replaced with a function approximator, such as a linear model,
 $$Q(s,a) = w\_1 f\_1(s,a) + w\_2 f\_2(s,a) + ... + w\_d f\_d(s,a).$$
 
 Upon the transition $(s, r, a, s')$, the update becomes
