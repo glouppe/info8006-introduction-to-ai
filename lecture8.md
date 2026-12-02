@@ -574,9 +574,9 @@ V\_i(s) &= R(s) + \gamma \sum\_{s'} P(s' \mid s,\pi\_i(s)) V\_i(s') \\\\
 \end{aligned}$$
 ]
 
-The first inequality holds because the $\max$ is at least the value of any action, including $\pi\_i(s)$; the equality is the definition of $\pi\_{i+1}$. Applying this bound to $V\_i(s')$ inside the sum gives the next line. After $k$ steps, the bound is the utility of following $\pi\_{i+1}$ for $k$ steps, then $\pi\_i$. The remainder is weighted by $\gamma^k$, so the bound tends to $V^{\pi\_{i+1}}(s)$.
+Each further line bounds $V\_i(s')$ alike; the remainder vanishes as $\gamma^k$.
 
-If $\pi\_{i+1} = \pi\_i$, then $\pi\_i(s)$ attains the $\max$ and the policy evaluation equation becomes the Bellman equation. Its solution is unique, so $V\_i = V$ and $\pi\_i$ is optimal.
+If $\pi\_{i+1} = \pi\_i$, policy evaluation solves the Bellman equation: $V\_i = V$.
 
 ---
 
