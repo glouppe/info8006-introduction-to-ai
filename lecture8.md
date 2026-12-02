@@ -574,7 +574,7 @@ V\_i(s) &= R(s) + \gamma \sum\_{s'} P(s' \mid s,\pi\_i(s)) V\_i(s') \\\\
 \end{aligned}$$
 ]
 
-Each further line bounds $V\_i(s')$ alike; the remainder vanishes as $\gamma^k$.
+From the third line on, each line applies one more simplified Bellman update for $\pi\_{i+1}$ to $V\_i$. These updates are a contraction, so they converge to $V^{\pi\_{i+1}}$.
 
 If $\pi\_{i+1} = \pi\_i$, then $\pi\_i(s)$ attains the $\max$ and the first two lines are equal:
 
