@@ -540,21 +540,19 @@ class: middle
 
 ## When to explore?
 
-Better idea: explore areas whose badness is not (yet) established, then stop exploring.
+Explore the actions whose value is not yet established, then stop.
 
-Formally, let $V^+(s)$ denote an optimistic estimate of the utility of state $s$ and let $N(s,a)$ be the number of times actions $a$ has been tried in $s$. 
-
-For Value Iteration, the update equation becomes
+Let $N(s,a)$ count the tries of $a$ in $s$. Value iteration on optimistic estimates $V^+$ is
 $$V^+\_{i+1}(s) = R(s) + \gamma \max\_a f\left(\sum\_{s'} P(s' \mid s,a) V^+\_i(s'), N(s,a)\right),$$
-where $f(v, n)$ is called the .bold[exploration function]. 
-
-The function $f(v,n)$ should be increasing in $v$ and decreasing in $n$. A simple choice is $f(v,n) = v + K/n$, where $K>0$ sets how long the agent keeps exploring. This is the bonus of MCTS (Lecture 3).
+where the .bold[exploration function] $f(v, n)$ increases in $v$ and decreases in $n$, e.g. $f(v,n) = v + K/n$, where $K>0$ sets how long the agent keeps exploring.
 
 ???
 
-This is similar to MCTS! (Lecture 3)
+The bonus $K/n$ plays the role of the exploration term of MCTS.
+
 
 ---
+
 
 # Model-free learning
 
