@@ -816,7 +816,7 @@ class: middle
 - Policy $\pi\_\theta(a\_t \mid s\_t) = P\_\theta(w\_{t+1} \mid w\_{1:t})$: the model itself, a .bold[stochastic policy].
 - Reward $R = 1$ at the end if a program finds the answer correct, $0$ otherwise.
 
-The states are all the texts there are: no table of $V$ or $Q$ is possible.
+No table of $V$ or $Q$ is possible, and Q-learning would start from scratch, while pretraining already gives a good policy. RL refines it directly.
 
 ???
 
@@ -830,14 +830,16 @@ class: middle
 
 The policy is trained directly, by gradient ascent on the expected reward. For a sampled answer $a\_{0:T}$ with reward $R$,
 $$\theta \leftarrow \theta + \alpha (R - b) \sum\_{t=0}^{T} \nabla\_\theta \log \pi\_\theta(a\_t \mid s\_t),$$
-where the baseline $b$ averages the rewards of other answers to the same prompt.
+where the baseline $b$ estimates $V^{\pi\_\theta}(s\_0)$, the expected reward for the prompt.
 
 - With $R - b = 1$, this is a pretraining step on the model's own answer.
-- Answers better than average become more likely, worse ones less likely.
+- $R - b$ measures how much better than expected the answer was, as the temporal-difference error does.
 
 ???
 
-This is the REINFORCE update with a baseline. The methods used in practice, PPO and GRPO (DeepSeek), add a clipping of the update and a penalty that keeps the policy close to the pretrained model.
+This is the REINFORCE update with a baseline. PPO (RLHF for ChatGPT) learns $b$ with a value network trained by temporal-difference learning; GRPO (DeepSeek) averages instead the rewards of a group of answers sampled for the same prompt. Both add a clipping of the update and a penalty that keeps the policy close to the pretrained model.
+
+Answers better than expected become more likely, worse ones less likely.
 
 ---
 
