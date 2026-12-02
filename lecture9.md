@@ -728,7 +728,7 @@ class: middle
 
 ## DQN
 
-Similarly, the Q-table can be replaced with a neural network (Lecture 7), resulting in the .italic[DQN] algorithm.
+Similarly, the Q-table can be replaced with a neural network, resulting in the .italic[DQN] algorithm.
 
 .center.width-100[![](figures/lec9/dqn.png)]
 
