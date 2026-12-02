@@ -562,10 +562,13 @@ Although temporal difference learning provides a way to estimate $V^\pi$ in a mo
 
 # Detour: Q-values
 
-.center.width-45[![](figures/lec9/q-values.svg)]
+$V(s)$ is the expected utility of starting in $s$ and acting optimally.
 
-The value $V(s)$ is the expected utility of starting in $s$ and acting optimally; the .bold[q‑value] $Q(s,a)$ is that of taking $a$ in $s$ first. Hence
-$$V(s) = \max\_a Q(s,a).$$
+$Q(s,a)$ is the expected utility of taking action $a$ in $s$, then acting optimally.
+
+Therefore, $V(s) = \max\_a Q(s,a)$.
+
+.center.width-45[![](figures/lec9/q-values.svg)]
 
 ---
 
