@@ -842,13 +842,13 @@ class: middle
 
 # Summary
 
-- Reinforcement learning solves an MDP whose $P$ and $R$ are unknown, from the trials $(s, r, a, s')$ the agent collects itself.
-- Passive RL evaluates a fixed policy $\pi$: a model-based agent estimates $\hat{P}$ and $\hat{R}$ by counting and solves the empirical MDP, while temporal-difference learning does without a model,
+- Reinforcement learning solves an MDP whose $P$ and $R$ are unknown, from the trials $(s, r, a, s')$ of the agent.
+- Passive RL evaluates a fixed policy $\pi$. Model-based learning estimates $\hat{P}$ and $\hat{R}$ by counting; temporal-difference learning needs no model:
 $$V^\pi(s) \leftarrow V^\pi(s) + \alpha (r + \gamma V^\pi(s') - V^\pi(s)).$$
-- Active RL learns an optimal policy, and must therefore explore. Q-learning,
-$$Q(s,a) \leftarrow Q(s,a) + \alpha (r + \gamma \max\_{a'} Q(s',a') - Q(s,a)),$$
-converges to $Q^\*$ whatever the actions taken, provided every pair $(s,a)$ is visited often enough.
-- One value per state does not scale. Learning $Q(s,a) = \sum\_k w\_k f\_k(s,a)$, or a network in its place, makes the update a gradient step of Lecture 7 and generalizes to unseen states.
+- Active RL learns an optimal policy and must explore. Q-learning converges to $Q^\*$ whatever the actions taken, if every pair $(s,a)$ is tried often enough:
+$$Q(s,a) \leftarrow Q(s,a) + \alpha (r + \gamma \max\_{a'} Q(s',a') - Q(s,a)).$$
+- A table does not scale. $Q$ is approximated by a linear model or a neural network, trained by gradient steps, and generalizes to unseen states.
+- Language models are policies, refined from rewards by gradient ascent.
 
 ---
 
