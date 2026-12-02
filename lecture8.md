@@ -576,7 +576,7 @@ V\_i(s) &= R(s) + \gamma \sum\_{s'} P(s' \mid s,\pi\_i(s)) V\_i(s') \\\\
 \end{aligned}$$
 ]
 
-The pattern repeats at every level; the $V\_i$ left after $k$ levels has weight $\gamma^k \to 0$.
+Expanding, bounding and replacing $k$ times leaves $V\_i$ with weight $\gamma^k \to 0$.
 
 ---
 
