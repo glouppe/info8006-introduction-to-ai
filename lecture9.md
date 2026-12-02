@@ -811,7 +811,7 @@ class: middle
 
 The policy is trained by gradient ascent on the expected reward. For an answer $a\_{0:T}$ sampled from $\pi\_\theta$, with reward $R$,
 $$\theta \leftarrow \theta + \alpha (R - b) \sum\_{t=0}^{T} \nabla\_\theta \log \pi\_\theta(a\_t \mid s\_t),$$
-where the baseline $b$ estimates $V^{\pi\_\theta}(s\_0)$, the expected reward for the prompt.
+where the baseline $b$ estimates $V^{\pi\_\theta}(s\_0)$, the expected reward for the prompt, as the average reward of several answers sampled for it.
 
 - With $R - b = 1$, the update is a pretraining step on the model's own answer.
 - $R - b$ plays the role of the temporal-difference error: answers better than expected become more likely, worse ones less likely.
