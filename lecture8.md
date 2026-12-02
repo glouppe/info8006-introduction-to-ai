@@ -562,18 +562,19 @@ $\Rightarrow$ Since there are finitely many policies and none can repeat, policy
 
 class: middle
 
-.italic[Proof.] Since $\pi\_{i+1}(s)$ maximizes the one-step look-ahead,
+.italic[Proof.] For all $s$,
 
 .smaller[
 $$\begin{aligned}
 V\_i(s) &= R(s) + \gamma \sum\_{s'} P(s' \mid s,\pi\_i(s)) V\_i(s') \\\\
-&\leq R(s) + \gamma \sum\_{s'} P(s' \mid s,\pi\_{i+1}(s)) V\_i(s') \\\\
+&\leq R(s) + \gamma \max\_a \sum\_{s'} P(s' \mid s,a) V\_i(s') \\\\
+&= R(s) + \gamma \sum\_{s'} P(s' \mid s,\pi\_{i+1}(s)) V\_i(s') \\\\
 &\leq R(s) + \gamma \sum\_{s'} P(s' \mid s,\pi\_{i+1}(s)) \left[ R(s') + \gamma \sum\_{s''} P(s'' \mid s',\pi\_{i+1}(s')) V\_i(s'') \right] \\\\
 &\leq \cdots \leq V^{\pi\_{i+1}}(s).
 \end{aligned}$$
 ]
 
-Each step applies the first inequality to $V\_i$ inside the sum. After $k$ steps, the bound is the utility of following $\pi\_{i+1}$ for $k$ steps, then $\pi\_i$. The remainder is weighted by $\gamma^k$, so the bound tends to $V^{\pi\_{i+1}}(s)$.
+The first inequality holds because the $\max$ is at least the value of any action, including $\pi\_i(s)$; the equality is the definition of $\pi\_{i+1}$. Applying this bound to $V\_i(s')$ inside the sum gives the next line. After $k$ steps, the bound is the utility of following $\pi\_{i+1}$ for $k$ steps, then $\pi\_i$. The remainder is weighted by $\gamma^k$, so the bound tends to $V^{\pi\_{i+1}}(s)$.
 
 If $\pi\_{i+1} = \pi\_i$, then $\pi\_i(s)$ attains the $\max$ and the policy evaluation equation becomes the Bellman equation. Its solution is unique, so $V\_i = V$ and $\pi\_i$ is optimal.
 
