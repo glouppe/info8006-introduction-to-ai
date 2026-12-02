@@ -390,6 +390,7 @@ where $\alpha$ is the .italic[learning rate] parameter.
 ---
 
 class: middle
+exclude: true
 
 Alternatively, the TD-update can be viewed as a single gradient descent step on the squared error between the target $r+ \gamma V^\pi(s')$ and the prediction $V^\pi(s)$. (More later.)
 
