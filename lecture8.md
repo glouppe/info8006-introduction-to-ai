@@ -550,8 +550,9 @@ class: middle
 
 ## Policy improvement
 
-.bold[Theorem.] Let $\pi\_{i+1}$ be greedy with respect to $V\_i = V^{\pi\_i}$. Then, for all $s$,
-$$V^{\pi\_{i+1}}(s) \geq V^{\pi\_i}(s).$$
+.bold[Theorem.] Let $\pi\_{i+1}$ look one step ahead using $V\_i = V^{\pi\_i}$:
+$$\pi\_{i+1}(s) = \arg\max\_a \sum\_{s'} P(s' \mid s,a)V\_i(s').$$
+Then $V^{\pi\_{i+1}}(s) \geq V^{\pi\_i}(s)$ for all $s$.
 - If $\pi\_{i+1} = \pi\_i$, then $\pi\_i$ is optimal.
 - Otherwise, with ties broken in favour of $\pi\_i$, the inequality is strict for at least one state.
 
