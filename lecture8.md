@@ -513,7 +513,7 @@ The .bold[policy iteration] algorithm instead directly computes the policy (inst
 - Policy improvement: calculate a new policy $\pi\_{i+1}$ using one-step look-ahead based on $V\_i$:
 $$\pi\_{i+1}(s) = \arg\max\_a \sum\_{s'} P(s' \mid s,a)V\_i(s')$$
 
-This algorithm is still optimal, and might converge (much) faster under some conditions.
+This algorithm terminates with an optimal policy, and might converge (much) faster under some conditions.
 
 ---
 
@@ -543,6 +543,38 @@ One way is to run $k$ iterations of simplified Bellman updates:
 $$V\_{i+1}(s) = R(s) + \gamma \sum\_{s'} P(s' \mid s,\pi\_i(s))V\_i(s') $$
 
 This hybrid algorithm is called .bold[modified policy iteration].
+
+---
+
+class: middle
+
+## Policy improvement
+
+.bold[Theorem.] Let $\pi\_{i+1}$ be greedy with respect to $V\_i = V^{\pi\_i}$. Then, for all $s$,
+$$V^{\pi\_{i+1}}(s) \geq V^{\pi\_i}(s).$$
+- If $\pi\_{i+1} = \pi\_i$, then $\pi\_i$ is optimal.
+- Otherwise, with ties broken in favour of $\pi\_i$, the inequality is strict for at least one state.
+
+$\Rightarrow$ Since there are finitely many policies and none can repeat, policy iteration terminates with an optimal policy.
+
+---
+
+class: middle
+
+.italic[Proof.] Since $\pi\_{i+1}(s)$ maximizes the one-step look-ahead,
+
+.smaller[
+$$\begin{aligned}
+V\_i(s) &= R(s) + \gamma \sum\_{s'} P(s' \mid s,\pi\_i(s)) V\_i(s') \\\\
+&\leq R(s) + \gamma \sum\_{s'} P(s' \mid s,\pi\_{i+1}(s)) V\_i(s') \\\\
+&\leq R(s) + \gamma \sum\_{s'} P(s' \mid s,\pi\_{i+1}(s)) \left[ R(s') + \gamma \sum\_{s''} P(s'' \mid s',\pi\_{i+1}(s')) V\_i(s'') \right] \\\\
+&\leq \cdots \leq V^{\pi\_{i+1}}(s).
+\end{aligned}$$
+]
+
+Each step applies the first inequality to $V\_i$ inside the sum. After $k$ steps, the bound is the utility of following $\pi\_{i+1}$ for $k$ steps, then $\pi\_i$. The remainder is weighted by $\gamma^k$, so the bound tends to $V^{\pi\_{i+1}}(s)$.
+
+If $\pi\_{i+1} = \pi\_i$, then $\pi\_i(s)$ attains the $\max$ and the policy evaluation equation becomes the Bellman equation. Its solution is unique, so $V\_i = V$ and $\pi\_i$ is optimal.
 
 ---
 
