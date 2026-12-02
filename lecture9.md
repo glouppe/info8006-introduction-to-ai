@@ -503,9 +503,7 @@ The agent .bold[does not] learn the true utilities or the true optimal policy!
 
 class: middle
 
-The resulting policy is .bold[greedy] and .bold[suboptimal]:
-- The learned transition and reward models $\hat{P}$ and $\hat{R}$ are not the same as the true environment since they are based on the samples obtained by the agent's policy, which biases the learning.
-- Therefore, what is optimal in the learned model can be suboptimal in the true environment.
+The resulting policy is .bold[greedy] and .bold[suboptimal]. The models $\hat{P}$ and $\hat{R}$ come from the samples of the agent's own policy, so they are biased toward what it visits. What is optimal in the learned model can be suboptimal in the true environment.
 
 ---
 
