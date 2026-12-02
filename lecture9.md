@@ -710,7 +710,7 @@ Remember that the TD-update can be viewed as a online GD update, except now we d
 
 class: middle
 
-In linear regression (Lecture 7), imagine we had only one point $\mathbf{x}$ with features $[f\_1, ..., f\_d]$. Then,
+In linear regression, imagine we had only one point $\mathbf{x}$ with features $[f\_1, ..., f\_d]$. Then,
 $$
 \begin{aligned}
 \ell(\mathbf{w}) &= \frac{1}{2} \left( y - \sum\_k w\_k f\_k \right)^2 \\\\
