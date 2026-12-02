@@ -254,7 +254,7 @@ Trial trajectories $(s, r, a, s'), (s', r', a', s''), ...$ might look like this,
 A .bold[model-based] agent estimates approximate transition and reward models $\hat{P}$ and $\hat{R}$ based on experiences and then evaluates the resulting empirical MDP.
 
 - Step 1: Learn an empirical MDP.
-  - Estimate $\hat{P}(s' \mid s,a)$ by counting the transitions $(s,a,s')$, the maximum likelihood estimate of Lecture 5.
+  - Estimate $\hat{P}(s' \mid s,a)$ by counting the transitions $(s,a,s')$.
   - Discover each $\hat{R}(s)$ for each $s$.
 - Step 2: Evaluate $\pi$ using $\hat{P}$ and $\hat{R}$, e.g. as
   $$V(s)  = \hat{R}(s) + \gamma \sum\_{s'} \hat{P}(s' \mid s,\pi(s)) V(s').$$
