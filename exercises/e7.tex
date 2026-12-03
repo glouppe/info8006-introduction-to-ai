@@ -188,9 +188,23 @@ A card-playing program plays Micro-Blackjack. It repeatedly draws a card (with r
             \end{equation*}
             and improve it with $\pi_{i+1}(s) = \arg \max_{a \in \mathcal{A}(s)} \sum_{s'} P(s' \mid s, a) V^{\pi_i}(s')$, until the policy no longer changes. Here, the equations are triangular, since the score only increases, and are solved from the highest score down.
 
-            With $\pi_0(s) = c$ everywhere, $V^{\pi_0}((s_1, 0)) = s_1 + 1$ for $s_1 < 6$ and $V^{\pi_0}((6{+}, 0)) = 0$. Improving it, drawing from $(0, 0)$ is worth $\frac{1}{3}(3 + 4 + 5) = 4 > 1$, from $(2, 0)$ it is worth $\frac{1}{3}(5 + 6 + 0) = \frac{11}{3} > 3$, and from $(3, 0)$ only $\frac{1}{3}(6 + 0 + 0) = 2 < 4$; drawing from $(4, 0)$ or $(5, 0)$ always busts. Hence $\pi_1 = (d, d, c, c, c, c)$ for $s_1 = 0, 2, 3, 4, 5, 6{+}$.
-
-            Evaluating $\pi_1$ from the highest score down gives $V^{\pi_1}((5, 0)) = 6$, $V^{\pi_1}((4, 0)) = 5$, $V^{\pi_1}((3, 0)) = 4$, $V^{\pi_1}((2, 0)) = \frac{1}{3}(5 + 6 + 0) = \frac{11}{3}$ and $V^{\pi_1}((0, 0)) = \frac{1}{3}(\frac{11}{3} + 4 + 5) = \frac{38}{9}$. Improving $\pi_1$ changes no action ($\frac{38}{9} > 1$, $\frac{11}{3} > 3$, $2 < 4$), so that $\pi_2 = \pi_1 = \pi^*$, the policy found by value iteration.
+            Starting from $\pi_0(s) = c$ in every state, we obtain
+            \begin{center}
+                \begin{tabular}{ccccccccccccc}
+                    \toprule
+                    $s_2$ & \multicolumn{6}{c}{0} & \multicolumn{6}{c}{1} \\
+                    \cmidrule(lr){2-7} \cmidrule(lr){8-13}
+                    $s_1$ & 0 & 2 & 3 & 4 & 5 & $6+$ & 0 & 2 & 3 & 4 & 5 & $6+$ \\
+                    \midrule
+                    $\pi_0(s)$ & $c$ & $c$ & $c$ & $c$ & $c$ & $c$ & \multicolumn{6}{c}{$-$} \\
+                    $V^{\pi_0}(s)$ & 1 & 3 & 4 & 5 & 6 & 0 & 1 & 3 & 4 & 5 & 6 & 0 \\
+                    $\pi_1(s)$ & $d$ & $d$ & $c$ & $c$ & $c$ & $c$ & \multicolumn{6}{c}{$-$} \\
+                    $V^{\pi_1}(s)$ & $\frac{38}{9}$ & $\frac{11}{3}$ & 4 & 5 & 6 & 0 & 1 & 3 & 4 & 5 & 6 & 0 \\
+                    $\pi_2(s)$ & $d$ & $d$ & $c$ & $c$ & $c$ & $c$ & \multicolumn{6}{c}{$-$} \\
+                    \bottomrule
+                \end{tabular}
+            \end{center}
+            For example, in $(0, 0)$, drawing is worth $\frac{1}{3}(3 + 4 + 5) = 4 > 1$ under $V^{\pi_0}$, while in $(3, 0)$ it is worth $\frac{1}{3}(6 + 0 + 0) = 2 < 4$. Under $\pi_1$, $V^{\pi_1}((0, 0)) = \frac{1}{3}(\frac{11}{3} + 4 + 5) = \frac{38}{9}$. Since $\pi_2 = \pi_1$, the policy is optimal, $\pi^* = \pi_1$, as found by value iteration.
 
             For large problems, solving the linear equations exactly costs $\mathcal{O}(\abs{\mathcal{S}}^3)$ operations; \emph{modified} policy iteration then replaces the exact evaluation by a few simplified Bellman updates $V_{j+1}(s) = R(s) + \gamma \sum_{s'} P(s' \mid s, \pi_i(s)) V_j(s')$.
         \end{itemize}
