@@ -27,7 +27,7 @@ Lectures for INFO8006 Introduction to Artificial Intelligence, ULiège, Fall 202
 | November 19 | Lecture 7: [Machine learning and neural networks][l7] (continued) [[PDF][l7-pdf]] <br> Exercises 6: Machine learning [[PDF][e6]] [[Solutions][e6s]]|
 | November 26 | Lecture 8: [Making decisions][l8] [[PDF][l8-pdf]] <br> Exercises 6: Machine learning [[PDF][e6]] (continued) [[Solutions][e6s]] |
 | December 3 | Lecture 9: [Reinforcement Learning][l9] [[PDF][l9-pdf]]  <br> Exercises 7: Making decisions & RL [[PDF][e7]] [[Solutions][e7s]]|
-| December 10 | _No lecture_ <br> Exercises 7: Making decisions & RL [[PDF][e7]] (continued) [[Solutions][e7s]]<br> Exercises 8: Past exam | 
+| December 10 | _No lecture_ <br> Exercises 7: Making decisions & RL [[PDF][e7]] (continued) [[Solutions][e7s]]<br> Exercises 8: Past exam, August 2026 [[PDF][e8]] | 
 | December 13 | Deadline for Project 2 | 
 | December 17 | _No lecture_ | 
 
@@ -78,6 +78,7 @@ Lectures for INFO8006 Introduction to Artificial Intelligence, ULiège, Fall 202
 [e6s]: https://glouppe.github.io/info8006-introduction-to-ai/pdf/exercises-6-solutions.pdf
 [e7]: https://glouppe.github.io/info8006-introduction-to-ai/pdf/exercises-7.pdf
 [e7s]: https://glouppe.github.io/info8006-introduction-to-ai/pdf/exercises-7-solutions.pdf
+[e8]: https://glouppe.github.io/info8006-introduction-to-ai/pdf/exam-august2026.pdf
 
 
 ## Pacman programming projects
